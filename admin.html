@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Charms | Admin</title>
+  <meta
+    name="description"
+    content="Lucky Charms 어드민 페이지. 포트폴리오, 블로그, 파트너사 정보를 등록하고 삭제할 수 있습니다."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body data-page="admin">
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <header class="site-header compact-header">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">LC</span>
+      <span class="brand-copy">
+        <strong class="brand-title">
+          <span class="brand-word">Lucky</span>
+          <span class="brand-word">Charms</span>
+        </strong>
+        <span class="brand-subtitle">
+          <span>Portfolio</span>
+          <i>/</i>
+          <span>Journal</span>
+        </span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="주요 메뉴">
+      <a href="index.html">Home</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="portfolio.html" data-nav="portfolio">Portfolio</a>
+      <a href="blog.html" data-nav="blog">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+      aria-label="메뉴 열기"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+    <a href="index.html">Home</a>
+    <a href="about.html" data-nav="about">About</a>
+    <a href="portfolio.html" data-nav="portfolio">Portfolio</a>
+    <a href="blog.html" data-nav="blog">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+
+  <main class="page-main admin-main">
+    <section class="page-hero reveal">
+      <p class="eyebrow">Admin panel</p>
+      <h1>포트폴리오, 블로그, 파트너사 콘텐츠 관리.</h1>
+      <p class="page-description">
+        Supabase 연결 전에는 브라우저 저장소에 저장되고, 연결 후에는 DB에 저장되어 사이트 전체에 반영됩니다.
+      </p>
+    </section>
+
+    <section class="admin-login reveal" id="adminLoginPanel">
+      <div class="admin-card">
+        <h2>Admin Login</h2>
+        <p class="admin-note">Supabase 연결 후에는 Auth에서 만든 관리자 이메일과 비밀번호로 로그인합니다.</p>
+        <form id="loginForm" class="admin-form">
+          <label>
+            <span>Email or Username</span>
+            <input type="text" name="username" placeholder="admin@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" placeholder="password" required>
+          </label>
+          <button type="submit" class="button button-primary admin-submit">Login</button>
+        </form>
+        <p class="form-message" id="loginMessage"></p>
+      </div>
+    </section>
+
+    <section class="admin-dashboard hidden" id="adminDashboard">
+      <div class="admin-toolbar reveal">
+        <p>로그인됨. 여기서 사이트 콘텐츠를 바로 추가하거나 삭제할 수 있습니다.</p>
+        <button type="button" class="button button-secondary admin-logout" id="logoutButton">Logout</button>
+      </div>
+
+      <div class="admin-layout">
+        <section class="admin-card reveal">
+          <div class="admin-form-header">
+            <h2>Add Portfolio Project</h2>
+            <span class="admin-form-mode">Editing</span>
+          </div>
+          <form id="projectForm" class="admin-form">
+            <label>
+              <span>Title</span>
+              <input type="text" name="title" required>
+            </label>
+            <label>
+              <span>Category</span>
+              <input type="text" name="category" placeholder="Stage / Film / Live" required>
+            </label>
+            <label>
+              <span>Year</span>
+              <input type="text" name="year" placeholder="2026" required>
+            </label>
+            <label>
+              <span>Image URL</span>
+              <input type="url" name="image" placeholder="https://..." required>
+            </label>
+            <label>
+              <span>Tags</span>
+              <input type="text" name="tags" placeholder="Direction, Motion, Live show" required>
+            </label>
+            <label>
+              <span>Summary</span>
+              <textarea name="summary" rows="4" required></textarea>
+            </label>
+            <button type="submit" class="button button-primary admin-submit">Add Project</button>
+            <button type="button" class="admin-cancel-edit">Cancel edit</button>
+          </form>
+          <p class="form-message" id="projectMessage"></p>
+        </section>
+
+        <section class="admin-card reveal">
+          <div class="admin-form-header">
+            <h2>Add Blog Post</h2>
+            <span class="admin-form-mode">Editing</span>
+          </div>
+          <form id="postForm" class="admin-form">
+            <label>
+              <span>Title</span>
+              <input type="text" name="title" required>
+            </label>
+            <label>
+              <span>Date</span>
+              <input type="date" name="date" required>
+            </label>
+            <label>
+              <span>Tag</span>
+              <input type="text" name="tag" placeholder="Journal / Behind / Process" required>
+            </label>
+            <label>
+              <span>Image URL</span>
+              <input type="url" name="image" placeholder="https://..." required>
+            </label>
+            <label>
+              <span>Excerpt</span>
+              <textarea name="excerpt" rows="4" required></textarea>
+            </label>
+            <button type="submit" class="button button-primary admin-submit">Add Post</button>
+            <button type="button" class="admin-cancel-edit">Cancel edit</button>
+          </form>
+          <p class="form-message" id="postMessage"></p>
+        </section>
+
+        <section class="admin-card reveal">
+          <div class="admin-form-header">
+            <h2>Add Partner</h2>
+            <span class="admin-form-mode">Editing</span>
+          </div>
+          <form id="partnerForm" class="admin-form">
+            <label>
+              <span>Partner Name</span>
+              <input type="text" name="name" required>
+            </label>
+            <label>
+              <span>Category</span>
+              <input type="text" name="category" placeholder="Theatre / Brand / Agency" required>
+            </label>
+            <label>
+              <span>Website URL</span>
+              <input type="url" name="url" placeholder="https://...">
+            </label>
+            <label>
+              <span>Description</span>
+              <textarea name="description" rows="4" required></textarea>
+            </label>
+            <button type="submit" class="button button-primary admin-submit">Add Partner</button>
+            <button type="button" class="admin-cancel-edit">Cancel edit</button>
+          </form>
+          <p class="form-message" id="partnerMessage"></p>
+        </section>
+      </div>
+
+      <section class="admin-lists reveal">
+        <div class="admin-card">
+          <h2>Saved Portfolio Projects</h2>
+          <div class="admin-list" id="adminProjectsList"></div>
+        </div>
+        <div class="admin-card">
+          <h2>Saved Blog Posts</h2>
+          <div class="admin-list" id="adminPostsList"></div>
+        </div>
+        <div class="admin-card">
+          <h2>Saved Partners</h2>
+          <div class="admin-list" id="adminPartnersList"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Lucky Charms Admin</p>
+    <div class="footer-links">
+      <a href="index.html">Back Home</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="seed-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

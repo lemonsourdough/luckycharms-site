@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Charms | Portfolio</title>
+  <meta
+    name="description"
+    content="Lucky Charms 포트폴리오 페이지. 어드민에서 등록한 프로젝트 작업이 정리되는 아카이브입니다."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body data-page="portfolio">
+  <div class="page-noise" aria-hidden="true"></div>
+
+  <header class="site-header compact-header">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">LC</span>
+      <span class="brand-copy">
+        <strong class="brand-title">
+          <span class="brand-word">Lucky</span>
+          <span class="brand-word">Charms</span>
+        </strong>
+        <span class="brand-subtitle">
+          <span>Portfolio</span>
+          <i>/</i>
+          <span>Journal</span>
+        </span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="주요 메뉴">
+      <a href="index.html">Home</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="portfolio.html" data-nav="portfolio">Portfolio</a>
+      <a href="blog.html" data-nav="blog">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+      aria-label="메뉴 열기"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+    <a href="index.html">Home</a>
+    <a href="about.html" data-nav="about">About</a>
+    <a href="portfolio.html" data-nav="portfolio">Portfolio</a>
+    <a href="blog.html" data-nav="blog">Blog</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+
+  <main class="page-main light-main">
+    <section class="page-hero reveal">
+      <p class="eyebrow">( Portfolio Archive )</p>
+      <h1>Selected Work.<br>2013 — Now.</h1>
+      <p class="page-description">
+        김규린 프로듀서가 서울과 뉴욕, LA를 오가며 기획·제작한 공연·영상·전시의 기록.
+        한국 창작 콘텐츠의 글로벌 진출을 중심으로 정리되었습니다.
+      </p>
+    </section>
+
+    <section class="section-block reveal page-content-block">
+      <div class="section-shell">
+        <div class="content-grid projects-grid projects-grid-full" id="portfolioGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Lucky Charms Portfolio</p>
+    <div class="footer-links">
+      <a href="admin.html">Admin</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="seed-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
